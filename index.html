@@ -126,17 +126,40 @@
   .menu-btn svg{width:22px;height:22px}
   @media (max-width:1060px){
     .menu-btn{display:inline-flex}
+    .nav-in{z-index:2}
+    /* dim the page behind the open menu (panel itself is fully opaque) */
+    .nav:has(.nav-links.open)::after{
+      content:"";position:absolute;top:100%;left:0;right:0;height:100dvh;
+      background:rgba(3,10,22,.55);z-index:0;pointer-events:none;
+    }
     .nav-links{
-      display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;
+      display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:100;
       flex-direction:column;align-items:stretch;gap:2px;padding:12px;
-      background:color-mix(in srgb,var(--navy) 94%,transparent);
-      backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-      border:1px solid rgba(227,185,89,.3);border-radius:18px;
-      box-shadow:0 28px 60px rgba(3,12,26,.5);
+      /* fully opaque solid panel — no transparency, no backdrop blur,
+         so page text behind it can never bleed through */
+      background:#ffffff;
+      border:1px solid #d8e1ee;border-radius:18px;
+      box-shadow:0 28px 60px rgba(3,12,26,.45);
     }
     .nav-links.open{display:flex}
-    .nav-links a{justify-content:flex-start;padding-inline:16px}
-    .nav-links a.nav-cta{margin:8px 0 2px;justify-content:center}
+    .nav-links a{
+      justify-content:flex-start;padding-inline:16px;
+      color:#0a1c34;font-size:1rem;
+    }
+    .nav-links a:hover{color:#0a1c34;background:#eef2f9}
+    .nav-links a.active{color:#241a04}
+    .nav-links a.nav-cta{margin:8px 0 2px;justify-content:center;color:#241a04}
+  }
+  @media (max-width:1060px) and (prefers-color-scheme: dark){
+    .nav-links{
+      background:#071a33;
+      border-color:rgba(227,185,89,.45);
+      box-shadow:0 28px 60px rgba(0,0,0,.65);
+    }
+    .nav-links a{color:#f0f4fb}
+    .nav-links a:hover{color:#ffffff;background:#0e2c54}
+    .nav-links a.active{color:#241a04}
+    .nav-links a.nav-cta{color:#241a04}
   }
 
   /* ---------- Hero: deep navy + gold ---------- */
