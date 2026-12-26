@@ -124,13 +124,18 @@
     align-items:center;justify-content:center;
   }
   .menu-btn svg{width:22px;height:22px}
+  .menu-btn .icon-close{display:none}
+  .menu-btn[aria-expanded="true"] .icon-menu{display:none}
+  .menu-btn[aria-expanded="true"] .icon-close{display:block}
   @media (max-width:1060px){
     .menu-btn{display:inline-flex}
     .nav-in{z-index:2}
-    /* dim the page behind the open menu (panel itself is fully opaque) */
+    /* dim the page behind the open menu (panel itself is fully opaque);
+       the backdrop takes taps so tapping outside closes the menu instead
+       of hitting the page underneath — it vanishes with the menu */
     .nav:has(.nav-links.open)::after{
       content:"";position:absolute;top:100%;left:0;right:0;height:100dvh;
-      background:rgba(3,10,22,.55);z-index:0;pointer-events:none;
+      background:rgba(3,10,22,.55);z-index:0;
     }
     .nav-links{
       display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;z-index:100;
@@ -627,7 +632,8 @@
       <span><span class="brand-name">Keerthika D</span><small>Aspiring Data Engineer</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <nav class="nav-links" id="navLinks" aria-label="Sections">
       <a href="#about">About</a>
@@ -1106,20 +1112,42 @@
     }
   }
 
-  // Mobile menu
+  // Mobile menu: hamburger toggles it (icon becomes an X while open);
+  // it closes on link tap, on page scroll, on tapping outside it
+  // (including the dim backdrop), and on Escape — so it never stays
+  // stuck covering the page.
   var menuBtn = document.getElementById('menuBtn');
   var navLinks = document.getElementById('navLinks');
-  menuBtn.addEventListener('click', function(){
-    var open = navLinks.classList.toggle('open');
+  function menuIsOpen(){ return navLinks.classList.contains('open'); }
+  function setMenu(open){
+    navLinks.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  function closeMenu(){ if (menuIsOpen()) setMenu(false); }
+  menuBtn.addEventListener('click', function(){
+    setMenu(!menuIsOpen());
   });
+  // Tapping a link closes the menu immediately; the browser then
+  // smooth-scrolls to the section as usual.
   navLinks.addEventListener('click', function(e){
-    if (e.target.tagName === 'A') {
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.setAttribute('aria-label', 'Open menu');
-    }
+    if (e.target.closest && e.target.closest('a')) closeMenu();
+  });
+  // Tapping anywhere outside the panel and the button (the backdrop
+  // included) closes it.
+  document.addEventListener('click', function(e){
+    if (!menuIsOpen()) return;
+    if (navLinks.contains(e.target) || menuBtn.contains(e.target)) return;
+    closeMenu();
+  });
+  // Scrolling the page while the menu is open closes it.
+  window.addEventListener('scroll', closeMenu, { passive: true });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeMenu();
+  });
+  // Never leave it open when the layout switches to the desktop nav.
+  window.addEventListener('resize', function(){
+    if (window.innerWidth > 1060) closeMenu();
   });
 
   // Certificate lightbox
