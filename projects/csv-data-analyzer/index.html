@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSV Data Analyzer — Keerthika D</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy-2:#122c52; --gold:#c9a227; --gold-2:#e6c65c;
+    --bg:#f4f6fa; --card:#ffffff; --ink:#16233a; --muted:#5b6b84; --line:#dde4ee;
+    --ok:#1e7d4f; --err:#b3261e; --radius:14px;
+    --shadow:0 10px 30px rgba(11,31,58,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:2.2rem 1rem 2.6rem;text-align:center;border-bottom:4px solid var(--gold)}
+  header .badge{display:inline-block;border:1px solid var(--gold-2);color:var(--gold-2);border-radius:999px;padding:.2rem .8rem;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem}
+  header h1{margin:.2rem 0 .4rem;font-size:clamp(1.7rem,4.5vw,2.6rem)}
+  header p{margin:0 auto;max-width:640px;color:#c9d6ea}
+  main{max-width:1080px;margin:-1.6rem auto 0;padding:0 1rem 2.5rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;margin-bottom:1.4rem}
+  .card h2{margin:.1rem 0 1rem;font-size:1.25rem;color:var(--navy);border-left:4px solid var(--gold);padding-left:.6rem}
+  label{font-weight:600;display:block;margin-bottom:.4rem}
+  textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:.8rem;font-family:Consolas,"Courier New",monospace;font-size:.92rem;background:#fbfcfe;color:var(--ink)}
+  textarea:focus{outline:2px solid var(--gold-2);border-color:var(--gold)}
+  .row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1rem}
+  button,.file-label{cursor:pointer;border:0;border-radius:10px;padding:.65rem 1.2rem;font-size:.95rem;font-weight:600;transition:transform .08s ease,background .15s ease}
+  button:active{transform:translateY(1px)}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-2)}
+  .btn-gold{background:var(--gold);color:#1c1602}
+  .btn-gold:hover{background:var(--gold-2)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--gold)}
+  .file-label{background:#fff;color:var(--navy);border:1px dashed var(--gold);display:inline-block;margin:0}
+  input[type=file]{display:none}
+  .hint{color:var(--muted);font-size:.88rem;margin:.6rem 0 0}
+  #status{margin-top:.9rem;font-weight:600;display:none}
+  #status.ok{display:block;color:var(--ok)}
+  #status.err{display:block;color:var(--err)}
+  .hidden{display:none!important}
+  .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+  .stat{background:linear-gradient(160deg,#fff,#f7f9fc);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:1rem;text-align:center}
+  .stat .num{font-size:1.9rem;font-weight:800;color:var(--navy);line-height:1.1}
+  .stat .lbl{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;white-space:nowrap}
+  th{background:var(--navy);color:#fff;text-align:left;padding:.65rem .8rem;font-weight:600}
+  td{padding:.55rem .8rem;border-top:1px solid var(--line)}
+  tbody tr:nth-child(even){background:#f7f9fc}
+  tbody tr:hover{background:#fdf6dd}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .chart{display:flex;align-items:flex-end;gap:1.1rem;min-height:230px;padding:1.2rem .4rem .2rem;border-bottom:2px solid var(--line);overflow-x:auto}
+  .bar-col{flex:1 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar-val{font-weight:700;color:var(--navy);font-size:.9rem;margin-bottom:.35rem}
+  .bar{width:min(64px,80%);background:linear-gradient(180deg,var(--gold-2),var(--gold));border-radius:8px 8px 0 0;min-height:4px;transition:height .5s ease}
+  .bar-lbl{margin-top:.55rem;color:var(--muted);font-size:.85rem;text-align:center;word-break:break-word}
+  .empty{color:var(--muted);text-align:center;padding:1.2rem 0}
+  footer{text-align:center;color:var(--muted);padding:1.6rem 1rem 2.2rem;font-size:.92rem}
+  footer strong{color:var(--navy)}
+  @media (max-width:600px){
+    .card{padding:1.05rem}
+    .row button,.row .file-label{flex:1 1 100%;text-align:center}
+    .chart{gap:.6rem}
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Data Analysis Project</span>
+  <h1>CSV Data Analyzer</h1>
+  <p>Paste or upload a CSV file to instantly preview your data, count rows and columns, and see statistics for every numeric column.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="input-h">
+    <h2 id="input-h">1. Add your data</h2>
+    <label for="csvInput">Paste CSV text</label>
+    <textarea id="csvInput" placeholder="Name,Maths,Science,English&#10;Aisha,92,88,95&#10;Ravi,76,81,79" spellcheck="false"></textarea>
+    <div class="row">
+      <button type="button" class="btn-primary" id="analyzeBtn">Analyze Data</button>
+      <label class="file-label" for="fileInput">Upload .csv file</label>
+      <input type="file" id="fileInput" accept=".csv,text/csv">
+      <button type="button" class="btn-gold" id="sampleBtn">Load sample data</button>
+      <button type="button" class="btn-ghost" id="clearBtn">Clear</button>
+    </div>
+    <p class="hint">The first row should contain column names. Quoted fields containing commas are supported. Your data stays in your browser — nothing is uploaded anywhere.</p>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section class="card hidden" id="summaryCard" aria-labelledby="summary-h">
+    <h2 id="summary-h">2. Summary</h2>
+    <div class="summary">
+      <div class="stat"><div class="num" id="rowCount">0</div><div class="lbl">Rows</div></div>
+      <div class="stat"><div class="num" id="colCount">0</div><div class="lbl">Columns</div></div>
+      <div class="stat"><div class="num" id="numColCount">0</div><div class="lbl">Numeric columns</div></div>
+      <div class="stat"><div class="num" id="cellCount">0</div><div class="lbl">Total cells</div></div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="previewCard" aria-labelledby="preview-h">
+    <h2 id="preview-h">3. Table preview</h2>
+    <div class="table-wrap"><table id="previewTable"></table></div>
+    <p class="hint" id="previewNote"></p>
+  </section>
+
+  <section class="card hidden" id="statsCard" aria-labelledby="stats-h">
+    <h2 id="stats-h">4. Numeric column statistics</h2>
+    <div class="table-wrap"><table id="statsTable"></table></div>
+    <p class="empty hidden" id="noNumeric">No numeric columns found in this data, so statistics and the chart are not available.</p>
+  </section>
+
+  <section class="card hidden" id="chartCard" aria-labelledby="chart-h">
+    <h2 id="chart-h">5. Average by column</h2>
+    <div class="chart" id="chart"></div>
+  </section>
+</main>
+
+<footer>Built by <strong>Keerthika D</strong> · B.Tech AI &amp; Data Science · Aspiring Data Engineer</footer>
+
+<script>
+"use strict";
+
+var SAMPLE_CSV = [
+  "Student,Maths,Science,English,Computer",
+  "Aisha,92,88,95,97",
+  "Ravi,76,81,79,84",
+  "Priya,98,94,91,99",
+  "Karthik,64,72,68,75",
+  "Divya,87,90,93,89",
+  "Arun,71,66,74,70",
+  "Meena,95,97,90,94",
+  "Vijay,58,63,61,66",
+  "Anitha,84,79,88,85",
+  "Surya,79,85,82,88"
+].join("\n");
+
+var els = {
+  input: document.getElementById("csvInput"),
+  file: document.getElementById("fileInput"),
+  status: document.getElementById("status"),
+  summaryCard: document.getElementById("summaryCard"),
+  previewCard: document.getElementById("previewCard"),
+  statsCard: document.getElementById("statsCard"),
+  chartCard: document.getElementById("chartCard"),
+  rowCount: document.getElementById("rowCount"),
+  colCount: document.getElementById("colCount"),
+  numColCount: document.getElementById("numColCount"),
+  cellCount: document.getElementById("cellCount"),
+  previewTable: document.getElementById("previewTable"),
+  previewNote: document.getElementById("previewNote"),
+  statsTable: document.getElementById("statsTable"),
+  noNumeric: document.getElementById("noNumeric"),
+  chart: document.getElementById("chart")
+};
+
+function setStatus(msg, kind) {
+  els.status.textContent = msg;
+  els.status.className = kind || "";
+}
+
+// Small RFC-4180-style CSV parser: handles quoted fields, commas and
+// newlines inside quotes, escaped double quotes, and CRLF line endings.
+function parseCSV(text) {
+  var rows = [], row = [], field = "", inQuotes = false, i, c, next;
+  text = text.replace(/^\uFEFF/, ""); // strip BOM
+  for (i = 0; i < text.length; i++) {
+    c = text[i];
+    next = text[i + 1];
+    if (inQuotes) {
+      if (c === '"') {
+        if (next === '"') { field += '"'; i++; }
+        else { inQuotes = false; }
+      } else { field += c; }
+    } else if (c === '"') {
+      inQuotes = true;
+    } else if (c === ",") {
+      row.push(field); field = "";
+    } else if (c === "\n" || c === "\r") {
+      if (c === "\r" && next === "\n") { i++; }
+      row.push(field); field = "";
+      rows.push(row); row = [];
+    } else {
+      field += c;
+    }
+  }
+  if (field !== "" || row.length > 0) { row.push(field); rows.push(row); }
+  // Drop fully-empty rows (e.g. trailing blank lines)
+  return rows.filter(function (r) {
+    return r.some(function (v) { return v.trim() !== ""; });
+  });
+}
+
+function fmt(n) {
+  if (!isFinite(n)) return "—";
+  var rounded = Math.round(n * 100) / 100;
+  return rounded.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, function (ch) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+  });
+}
+
+function analyze() {
+  var text = els.input.value.trim();
+  if (!text) {
+    setStatus("Please paste some CSV data, upload a .csv file, or load the sample data first.", "err");
+    return;
+  }
+  var rows = parseCSV(text);
+  if (rows.length < 2) {
+    setStatus("Could not analyze: the CSV needs a header row plus at least one data row.", "err");
+    return;
+  }
+
+  var headers = rows[0].map(function (h, i) { return h.trim() || ("Column " + (i + 1)); });
+  var data = rows.slice(1).map(function (r) {
+    var out = [];
+    for (var i = 0; i < headers.length; i++) out.push((r[i] === undefined ? "" : r[i]).trim());
+    return out;
+  });
+
+  // Per-column numeric detection + stats. A column counts as numeric when
+  // at least one value is a number and every non-empty value is a number.
+  var stats = headers.map(function (name, col) {
+    var nums = [], allNumeric = true;
+    data.forEach(function (r) {
+      var v = r[col];
+      if (v === "") return;
+      var n = Number(v.replace(/,/g, ""));
+      if (isNaN(n)) { allNumeric = false; } else { nums.push(n); }
+    });
+    if (!allNumeric || nums.length === 0) return null;
+    var sum = nums.reduce(function (a, b) { return a + b; }, 0);
+    return {
+      name: name,
+      count: nums.length,
+      sum: sum,
+      avg: sum / nums.length,
+      min: Math.min.apply(null, nums),
+      max: Math.max.apply(null, nums)
+    };
+  });
+  var numericStats = stats.filter(Boolean);
+
+  // Summary
+  els.rowCount.textContent = data.length;
+  els.colCount.textContent = headers.length;
+  els.numColCount.textContent = numericStats.length;
+  els.cellCount.textContent = data.length * headers.length;
+  els.summaryCard.classList.remove("hidden");
+
+  // Preview (first 20 rows)
+  var preview = data.slice(0, 20);
+  var html = "<thead><tr><th>#</th>" + headers.map(function (h, i) {
+    return '<th class="' + (stats[i] ? "num" : "") + '">' + escapeHTML(h) + "</th>";
+  }).join("") + "</tr></thead><tbody>";
+  preview.forEach(function (r, ri) {
+    html += "<tr><td>" + (ri + 1) + "</td>" + r.map(function (v, ci) {
+      return '<td class="' + (stats[ci] ? "num" : "") + '">' + escapeHTML(v) + "</td>";
+    }).join("") + "</tr>";
+  });
+  html += "</tbody>";
+  els.previewTable.innerHTML = html;
+  els.previewNote.textContent = data.length > 20
+    ? "Showing the first 20 of " + data.length + " rows."
+    : "Showing all " + data.length + " rows.";
+  els.previewCard.classList.remove("hidden");
+
+  // Stats table
+  els.statsCard.classList.remove("hidden");
+  if (numericStats.length) {
+    els.noNumeric.classList.add("hidden");
+    els.statsTable.innerHTML =
+      "<thead><tr><th>Column</th><th class='num'>Count</th><th class='num'>Sum</th>" +
+      "<th class='num'>Average</th><th class='num'>Min</th><th class='num'>Max</th></tr></thead><tbody>" +
+      numericStats.map(function (s) {
+        return "<tr><td><strong>" + escapeHTML(s.name) + "</strong></td>" +
+          "<td class='num'>" + s.count + "</td>" +
+          "<td class='num'>" + fmt(s.sum) + "</td>" +
+          "<td class='num'>" + fmt(s.avg) + "</td>" +
+          "<td class='num'>" + fmt(s.min) + "</td>" +
+          "<td class='num'>" + fmt(s.max) + "</td></tr>";
+      }).join("") + "</tbody>";
+  } else {
+    els.statsTable.innerHTML = "";
+    els.noNumeric.classList.remove("hidden");
+  }
+
+  // Bar chart of averages (pure CSS bars, scaled to the largest average)
+  if (numericStats.length) {
+    var maxAvg = Math.max.apply(null, numericStats.map(function (s) { return Math.abs(s.avg); })) || 1;
+    els.chart.innerHTML = numericStats.map(function (s) {
+      var h = Math.max(4, Math.round(Math.abs(s.avg) / maxAvg * 170));
+      return '<div class="bar-col">' +
+        '<div class="bar-val">' + fmt(s.avg) + "</div>" +
+        '<div class="bar" style="height:' + h + 'px" title="' + escapeHTML(s.name) + " average: " + fmt(s.avg) + '"></div>' +
+        '<div class="bar-lbl">' + escapeHTML(s.name) + "</div></div>";
+    }).join("");
+    els.chartCard.classList.remove("hidden");
+  } else {
+    els.chartCard.classList.add("hidden");
+  }
+
+  setStatus("Analysis complete: " + data.length + " rows × " + headers.length +
+    " columns, " + numericStats.length + " numeric column" + (numericStats.length === 1 ? "" : "s") + ".", "ok");
+  els.summaryCard.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("analyzeBtn").addEventListener("click", analyze);
+
+document.getElementById("sampleBtn").addEventListener("click", function () {
+  els.input.value = SAMPLE_CSV;
+  analyze();
+});
+
+document.getElementById("clearBtn").addEventListener("click", function () {
+  els.input.value = "";
+  els.file.value = "";
+  [els.summaryCard, els.previewCard, els.statsCard, els.chartCard].forEach(function (c) {
+    c.classList.add("hidden");
+  });
+  setStatus("", "");
+  els.input.focus();
+});
+
+els.file.addEventListener("change", function () {
+  var f = els.file.files && els.file.files[0];
+  if (!f) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    els.input.value = String(reader.result || "");
+    setStatus("Loaded file: " + f.name, "ok");
+    analyze();
+  };
+  reader.onerror = function () {
+    setStatus("Sorry, that file could not be read. Please try another .csv file.", "err");
+  };
+  reader.readAsText(f);
+});
+</script>
+</body>
+</html>

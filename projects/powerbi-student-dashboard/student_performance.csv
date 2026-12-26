@@ -1,0 +1,301 @@
+StudentID,Name,Department,Semester,Subject,Marks,AttendancePercent,StudyHoursPerDay
+STU001,Aishwarya R,AI & Data Science,4,Mathematics,92,78.9,7.4
+STU001,Aishwarya R,AI & Data Science,4,Python Programming,97,79.1,6.4
+STU001,Aishwarya R,AI & Data Science,4,DBMS,98,78.8,6.7
+STU001,Aishwarya R,AI & Data Science,4,Data Structures,99,82.1,7.0
+STU001,Aishwarya R,AI & Data Science,4,Machine Learning,87,73.8,6.4
+STU002,Priya Dharshini S,Computer Science,5,Mathematics,49,100,6.7
+STU002,Priya Dharshini S,Computer Science,5,Python Programming,55,100,7.2
+STU002,Priya Dharshini S,Computer Science,5,DBMS,42,96.1,6.0
+STU002,Priya Dharshini S,Computer Science,5,Data Structures,51,94.6,7.5
+STU002,Priya Dharshini S,Computer Science,5,Machine Learning,62,99.7,7.1
+STU003,Keerthana M,Electronics & Communication,4,Mathematics,68,64.6,5.1
+STU003,Keerthana M,Electronics & Communication,4,Python Programming,68,67.1,4.9
+STU003,Keerthana M,Electronics & Communication,4,DBMS,76,72.3,4.7
+STU003,Keerthana M,Electronics & Communication,4,Data Structures,62,65.3,5.0
+STU003,Keerthana M,Electronics & Communication,4,Machine Learning,81,66.5,4.3
+STU004,Divya Bharathi K,Electrical & Electronics,4,Mathematics,80,77.9,4.4
+STU004,Divya Bharathi K,Electrical & Electronics,4,Python Programming,82,82.1,3.1
+STU004,Divya Bharathi K,Electrical & Electronics,4,DBMS,78,81.7,4.9
+STU004,Divya Bharathi K,Electrical & Electronics,4,Data Structures,97,77.1,4.2
+STU004,Divya Bharathi K,Electrical & Electronics,4,Machine Learning,71,87.2,2.7
+STU005,Anitha R,Information Technology,4,Mathematics,62,90.6,3.2
+STU005,Anitha R,Information Technology,4,Python Programming,71,92.9,3.8
+STU005,Anitha R,Information Technology,4,DBMS,73,89.0,3.6
+STU005,Anitha R,Information Technology,4,Data Structures,57,93.0,3.4
+STU005,Anitha R,Information Technology,4,Machine Learning,63,93.6,4.6
+STU006,Meena Kumari S,AI & Data Science,5,Mathematics,60,100,2.1
+STU006,Meena Kumari S,AI & Data Science,5,Python Programming,67,93.9,2.2
+STU006,Meena Kumari S,AI & Data Science,5,DBMS,60,98.0,1.2
+STU006,Meena Kumari S,AI & Data Science,5,Data Structures,56,97.4,1.7
+STU006,Meena Kumari S,AI & Data Science,5,Machine Learning,65,97.0,2.7
+STU007,Saranya P,Computer Science,5,Mathematics,70,69.1,4.9
+STU007,Saranya P,Computer Science,5,Python Programming,79,71.9,2.9
+STU007,Saranya P,Computer Science,5,DBMS,85,77.6,3.0
+STU007,Saranya P,Computer Science,5,Data Structures,88,79.9,5.6
+STU007,Saranya P,Computer Science,5,Machine Learning,84,75.5,3.4
+STU008,Kavitha N,Electronics & Communication,5,Mathematics,62,85.4,4.2
+STU008,Kavitha N,Electronics & Communication,5,Python Programming,72,86.8,4.0
+STU008,Kavitha N,Electronics & Communication,5,DBMS,86,88.4,4.5
+STU008,Kavitha N,Electronics & Communication,5,Data Structures,69,90.1,3.5
+STU008,Kavitha N,Electronics & Communication,5,Machine Learning,78,84.7,4.1
+STU009,Deepika V,Electrical & Electronics,4,Mathematics,37,82.1,3.4
+STU009,Deepika V,Electrical & Electronics,4,Python Programming,38,78.4,1.3
+STU009,Deepika V,Electrical & Electronics,4,DBMS,37,78.3,2.5
+STU009,Deepika V,Electrical & Electronics,4,Data Structures,44,85.9,2.0
+STU009,Deepika V,Electrical & Electronics,4,Machine Learning,51,79.9,2.9
+STU010,Revathi T,Information Technology,5,Mathematics,52,74.1,6.3
+STU010,Revathi T,Information Technology,5,Python Programming,71,90.9,4.5
+STU010,Revathi T,Information Technology,5,DBMS,73,93.5,5.4
+STU010,Revathi T,Information Technology,5,Data Structures,69,91.5,5.6
+STU010,Revathi T,Information Technology,5,Machine Learning,74,95.1,6.3
+STU011,Nithya Shree A,AI & Data Science,5,Mathematics,99,80.4,3.1
+STU011,Nithya Shree A,AI & Data Science,5,Python Programming,99,79.7,4.0
+STU011,Nithya Shree A,AI & Data Science,5,DBMS,97,72.1,2.0
+STU011,Nithya Shree A,AI & Data Science,5,Data Structures,91,78.4,2.8
+STU011,Nithya Shree A,AI & Data Science,5,Machine Learning,88,68.5,3.3
+STU012,Pooja Lakshmi R,Computer Science,4,Mathematics,69,70.2,4.4
+STU012,Pooja Lakshmi R,Computer Science,4,Python Programming,79,63.8,3.6
+STU012,Pooja Lakshmi R,Computer Science,4,DBMS,76,73.3,3.5
+STU012,Pooja Lakshmi R,Computer Science,4,Data Structures,65,67.1,2.9
+STU012,Pooja Lakshmi R,Computer Science,4,Machine Learning,68,66.1,2.7
+STU013,Hema Malini K,Electronics & Communication,4,Mathematics,83,93.8,6.6
+STU013,Hema Malini K,Electronics & Communication,4,Python Programming,96,92.6,6.3
+STU013,Hema Malini K,Electronics & Communication,4,DBMS,90,92.3,6.8
+STU013,Hema Malini K,Electronics & Communication,4,Data Structures,92,93.9,7.4
+STU013,Hema Malini K,Electronics & Communication,4,Machine Learning,83,88.1,5.4
+STU014,Sangeetha M,Electrical & Electronics,3,Mathematics,64,75.7,2.4
+STU014,Sangeetha M,Electrical & Electronics,3,Python Programming,65,79.1,1.3
+STU014,Sangeetha M,Electrical & Electronics,3,DBMS,73,72.8,2.5
+STU014,Sangeetha M,Electrical & Electronics,3,Data Structures,70,74.2,1.8
+STU014,Sangeetha M,Electrical & Electronics,3,Machine Learning,69,71.1,0.6
+STU015,Vijaya Lakshmi P,Information Technology,5,Mathematics,66,85.8,2.2
+STU015,Vijaya Lakshmi P,Information Technology,5,Python Programming,92,89.9,2.2
+STU015,Vijaya Lakshmi P,Information Technology,5,DBMS,85,87.5,1.8
+STU015,Vijaya Lakshmi P,Information Technology,5,Data Structures,74,88.3,1.8
+STU015,Vijaya Lakshmi P,Information Technology,5,Machine Learning,86,98.8,1.6
+STU016,Abirami S,AI & Data Science,4,Mathematics,23,86.0,0.5
+STU016,Abirami S,AI & Data Science,4,Python Programming,29,88.0,0.5
+STU016,Abirami S,AI & Data Science,4,DBMS,37,80.0,0.7
+STU016,Abirami S,AI & Data Science,4,Data Structures,46,88.3,1.0
+STU016,Abirami S,AI & Data Science,4,Machine Learning,50,86.0,1.4
+STU017,Dharani K,Computer Science,3,Mathematics,77,68.6,4.2
+STU017,Dharani K,Computer Science,3,Python Programming,81,79.3,3.2
+STU017,Dharani K,Computer Science,3,DBMS,66,74.3,1.2
+STU017,Dharani K,Computer Science,3,Data Structures,61,77.3,2.9
+STU017,Dharani K,Computer Science,3,Machine Learning,76,78.3,3.1
+STU018,Elakkiya R,Electronics & Communication,4,Mathematics,68,91.0,2.7
+STU018,Elakkiya R,Electronics & Communication,4,Python Programming,82,82.1,2.8
+STU018,Elakkiya R,Electronics & Communication,4,DBMS,77,85.7,3.3
+STU018,Elakkiya R,Electronics & Communication,4,Data Structures,74,87.8,2.7
+STU018,Elakkiya R,Electronics & Communication,4,Machine Learning,95,97.0,3.4
+STU019,Fathima Banu A,Electrical & Electronics,4,Mathematics,70,63.7,4.5
+STU019,Fathima Banu A,Electrical & Electronics,4,Python Programming,78,61.0,5.4
+STU019,Fathima Banu A,Electrical & Electronics,4,DBMS,98,74.2,5.9
+STU019,Fathima Banu A,Electrical & Electronics,4,Data Structures,83,65.3,5.5
+STU019,Fathima Banu A,Electrical & Electronics,4,Machine Learning,77,67.4,5.0
+STU020,Gayathri V,Information Technology,4,Mathematics,67,75.4,3.2
+STU020,Gayathri V,Information Technology,4,Python Programming,76,74.2,3.3
+STU020,Gayathri V,Information Technology,4,DBMS,74,72.4,2.8
+STU020,Gayathri V,Information Technology,4,Data Structures,67,71.3,3.3
+STU020,Gayathri V,Information Technology,4,Machine Learning,82,77.9,2.5
+STU021,Harini Priya S,AI & Data Science,3,Mathematics,70,99.0,5.1
+STU021,Harini Priya S,AI & Data Science,3,Python Programming,74,100,4.1
+STU021,Harini Priya S,AI & Data Science,3,DBMS,62,100,3.7
+STU021,Harini Priya S,AI & Data Science,3,Data Structures,80,95.5,3.5
+STU021,Harini Priya S,AI & Data Science,3,Machine Learning,74,90.5,4.1
+STU022,Indhumathi K,Computer Science,3,Mathematics,51,92.1,2.7
+STU022,Indhumathi K,Computer Science,3,Python Programming,69,100,3.3
+STU022,Indhumathi K,Computer Science,3,DBMS,61,100,3.2
+STU022,Indhumathi K,Computer Science,3,Data Structures,64,100,3.9
+STU022,Indhumathi K,Computer Science,3,Machine Learning,60,93.5,3.1
+STU023,Jaya Shree M,Electronics & Communication,4,Mathematics,76,82.6,3.4
+STU023,Jaya Shree M,Electronics & Communication,4,Python Programming,94,86.6,3.7
+STU023,Jaya Shree M,Electronics & Communication,4,DBMS,82,84.4,3.9
+STU023,Jaya Shree M,Electronics & Communication,4,Data Structures,73,81.1,4.0
+STU023,Jaya Shree M,Electronics & Communication,4,Machine Learning,93,89.3,3.8
+STU024,Kalaivani R,Electrical & Electronics,3,Mathematics,65,86.0,4.0
+STU024,Kalaivani R,Electrical & Electronics,3,Python Programming,61,85.9,4.3
+STU024,Kalaivani R,Electrical & Electronics,3,DBMS,55,83.7,2.8
+STU024,Kalaivani R,Electrical & Electronics,3,Data Structures,55,88.8,2.9
+STU024,Kalaivani R,Electrical & Electronics,3,Machine Learning,84,98.0,4.1
+STU025,Lakshmi Priya N,Information Technology,5,Mathematics,84,91.8,2.4
+STU025,Lakshmi Priya N,Information Technology,5,Python Programming,87,86.7,3.3
+STU025,Lakshmi Priya N,Information Technology,5,DBMS,86,91.2,3.4
+STU025,Lakshmi Priya N,Information Technology,5,Data Structures,78,94.2,2.2
+STU025,Lakshmi Priya N,Information Technology,5,Machine Learning,83,85.5,3.2
+STU026,Mahalakshmi S,AI & Data Science,3,Mathematics,77,94.2,5.3
+STU026,Mahalakshmi S,AI & Data Science,3,Python Programming,84,83.1,5.5
+STU026,Mahalakshmi S,AI & Data Science,3,DBMS,76,88.5,6.5
+STU026,Mahalakshmi S,AI & Data Science,3,Data Structures,81,82.2,6.2
+STU026,Mahalakshmi S,AI & Data Science,3,Machine Learning,82,86.9,6.2
+STU027,Nandhini K,Computer Science,3,Mathematics,57,69.2,3.4
+STU027,Nandhini K,Computer Science,3,Python Programming,77,73.9,3.6
+STU027,Nandhini K,Computer Science,3,DBMS,76,70.6,4.8
+STU027,Nandhini K,Computer Science,3,Data Structures,67,74.9,4.7
+STU027,Nandhini K,Computer Science,3,Machine Learning,64,79.1,3.5
+STU028,Oviya R,Electronics & Communication,3,Mathematics,58,87.7,3.1
+STU028,Oviya R,Electronics & Communication,3,Python Programming,68,78.8,4.3
+STU028,Oviya R,Electronics & Communication,3,DBMS,85,81.6,4.6
+STU028,Oviya R,Electronics & Communication,3,Data Structures,78,84.7,5.4
+STU028,Oviya R,Electronics & Communication,3,Machine Learning,72,80.0,2.3
+STU029,Pavithra M,Electrical & Electronics,4,Mathematics,87,73.8,7.3
+STU029,Pavithra M,Electrical & Electronics,4,Python Programming,86,79.5,6.5
+STU029,Pavithra M,Electrical & Electronics,4,DBMS,88,84.8,6.6
+STU029,Pavithra M,Electrical & Electronics,4,Data Structures,77,83.2,7.4
+STU029,Pavithra M,Electrical & Electronics,4,Machine Learning,94,79.7,6.7
+STU030,Ranjitha S,Information Technology,4,Mathematics,51,63.7,3.3
+STU030,Ranjitha S,Information Technology,4,Python Programming,55,66.7,4.1
+STU030,Ranjitha S,Information Technology,4,DBMS,57,73.2,4.0
+STU030,Ranjitha S,Information Technology,4,Data Structures,57,77.1,3.6
+STU030,Ranjitha S,Information Technology,4,Machine Learning,63,70.7,2.5
+STU031,Sandhiya K,AI & Data Science,3,Mathematics,67,91.3,4.8
+STU031,Sandhiya K,AI & Data Science,3,Python Programming,66,87.1,5.3
+STU031,Sandhiya K,AI & Data Science,3,DBMS,60,93.7,3.3
+STU031,Sandhiya K,AI & Data Science,3,Data Structures,68,81.0,5.0
+STU031,Sandhiya K,AI & Data Science,3,Machine Learning,44,83.7,2.7
+STU032,Thamarai Selvi R,Computer Science,5,Mathematics,46,76.7,5.2
+STU032,Thamarai Selvi R,Computer Science,5,Python Programming,65,71.6,5.8
+STU032,Thamarai Selvi R,Computer Science,5,DBMS,58,77.6,6.8
+STU032,Thamarai Selvi R,Computer Science,5,Data Structures,47,71.8,6.8
+STU032,Thamarai Selvi R,Computer Science,5,Machine Learning,56,60.5,6.2
+STU033,Uma Maheshwari P,Electronics & Communication,4,Mathematics,53,86.8,6.2
+STU033,Uma Maheshwari P,Electronics & Communication,4,Python Programming,45,84.3,4.7
+STU033,Uma Maheshwari P,Electronics & Communication,4,DBMS,44,83.2,5.5
+STU033,Uma Maheshwari P,Electronics & Communication,4,Data Structures,51,78.3,5.3
+STU033,Uma Maheshwari P,Electronics & Communication,4,Machine Learning,59,87.6,5.2
+STU034,Vaishnavi S,Electrical & Electronics,5,Mathematics,61,78.7,4.9
+STU034,Vaishnavi S,Electrical & Electronics,5,Python Programming,68,81.2,6.0
+STU034,Vaishnavi S,Electrical & Electronics,5,DBMS,78,82.4,4.2
+STU034,Vaishnavi S,Electrical & Electronics,5,Data Structures,68,73.6,4.7
+STU034,Vaishnavi S,Electrical & Electronics,5,Machine Learning,70,80.5,5.4
+STU035,Yamini K,Information Technology,5,Mathematics,34,81.7,5.9
+STU035,Yamini K,Information Technology,5,Python Programming,28,87.3,4.2
+STU035,Yamini K,Information Technology,5,DBMS,44,91.0,6.4
+STU035,Yamini K,Information Technology,5,Data Structures,52,98.3,5.1
+STU035,Yamini K,Information Technology,5,Machine Learning,42,79.4,5.7
+STU036,Aarthi R,AI & Data Science,3,Mathematics,85,100,5.7
+STU036,Aarthi R,AI & Data Science,3,Python Programming,99,100,5.9
+STU036,Aarthi R,AI & Data Science,3,DBMS,99,98.7,6.8
+STU036,Aarthi R,AI & Data Science,3,Data Structures,99,100,6.4
+STU036,Aarthi R,AI & Data Science,3,Machine Learning,99,97.4,5.4
+STU037,Bhavani S,Computer Science,3,Mathematics,89,84.8,4.7
+STU037,Bhavani S,Computer Science,3,Python Programming,92,92.1,4.8
+STU037,Bhavani S,Computer Science,3,DBMS,93,85.8,4.2
+STU037,Bhavani S,Computer Science,3,Data Structures,81,86.2,5.6
+STU037,Bhavani S,Computer Science,3,Machine Learning,86,85.6,3.9
+STU038,Chitra Devi M,Electronics & Communication,3,Mathematics,86,77.3,3.0
+STU038,Chitra Devi M,Electronics & Communication,3,Python Programming,91,85.1,2.8
+STU038,Chitra Devi M,Electronics & Communication,3,DBMS,85,82.9,2.1
+STU038,Chitra Devi M,Electronics & Communication,3,Data Structures,85,84.8,4.2
+STU038,Chitra Devi M,Electronics & Communication,3,Machine Learning,99,76.0,3.6
+STU039,Dhanalakshmi K,Electrical & Electronics,4,Mathematics,55,73.0,2.8
+STU039,Dhanalakshmi K,Electrical & Electronics,4,Python Programming,66,67.3,1.9
+STU039,Dhanalakshmi K,Electrical & Electronics,4,DBMS,60,68.7,2.8
+STU039,Dhanalakshmi K,Electrical & Electronics,4,Data Structures,55,62.8,1.7
+STU039,Dhanalakshmi K,Electrical & Electronics,4,Machine Learning,57,72.5,2.0
+STU040,Eswari R,Information Technology,5,Mathematics,58,78.2,6.2
+STU040,Eswari R,Information Technology,5,Python Programming,99,88.5,6.2
+STU040,Eswari R,Information Technology,5,DBMS,93,95.2,6.5
+STU040,Eswari R,Information Technology,5,Data Structures,81,81.9,5.9
+STU040,Eswari R,Information Technology,5,Machine Learning,93,87.6,6.5
+STU041,Gomathi S,AI & Data Science,4,Mathematics,74,81.8,5.4
+STU041,Gomathi S,AI & Data Science,4,Python Programming,89,86.6,4.7
+STU041,Gomathi S,AI & Data Science,4,DBMS,82,84.1,5.2
+STU041,Gomathi S,AI & Data Science,4,Data Structures,78,80.8,5.1
+STU041,Gomathi S,AI & Data Science,4,Machine Learning,90,93.4,4.4
+STU042,Hemavathi P,Computer Science,3,Mathematics,77,61.4,5.7
+STU042,Hemavathi P,Computer Science,3,Python Programming,82,60.7,5.4
+STU042,Hemavathi P,Computer Science,3,DBMS,87,58.3,4.0
+STU042,Hemavathi P,Computer Science,3,Data Structures,66,58.2,3.8
+STU042,Hemavathi P,Computer Science,3,Machine Learning,71,56.8,4.2
+STU043,Ishwarya K,Electronics & Communication,5,Mathematics,86,71.1,4.2
+STU043,Ishwarya K,Electronics & Communication,5,Python Programming,84,83.4,3.7
+STU043,Ishwarya K,Electronics & Communication,5,DBMS,86,74.0,3.4
+STU043,Ishwarya K,Electronics & Communication,5,Data Structures,85,74.3,3.9
+STU043,Ishwarya K,Electronics & Communication,5,Machine Learning,73,63.7,4.7
+STU044,Janani R,Electrical & Electronics,5,Mathematics,57,100,0.5
+STU044,Janani R,Electrical & Electronics,5,Python Programming,61,96.7,1.3
+STU044,Janani R,Electrical & Electronics,5,DBMS,68,100,0.5
+STU044,Janani R,Electrical & Electronics,5,Data Structures,70,100,1.7
+STU044,Janani R,Electrical & Electronics,5,Machine Learning,65,100,0.7
+STU045,Kowsalya M,Information Technology,4,Mathematics,38,81.4,1.9
+STU045,Kowsalya M,Information Technology,4,Python Programming,44,76.4,1.7
+STU045,Kowsalya M,Information Technology,4,DBMS,50,74.1,3.7
+STU045,Kowsalya M,Information Technology,4,Data Structures,32,78.4,3.6
+STU045,Kowsalya M,Information Technology,4,Machine Learning,49,86.0,2.9
+STU046,Lavanya S,AI & Data Science,3,Mathematics,72,87.9,5.2
+STU046,Lavanya S,AI & Data Science,3,Python Programming,77,89.9,5.5
+STU046,Lavanya S,AI & Data Science,3,DBMS,73,87.9,4.5
+STU046,Lavanya S,AI & Data Science,3,Data Structures,77,100,4.7
+STU046,Lavanya S,AI & Data Science,3,Machine Learning,84,95.1,3.7
+STU047,Monisha K,Computer Science,3,Mathematics,76,84.2,6.5
+STU047,Monisha K,Computer Science,3,Python Programming,83,88.9,5.3
+STU047,Monisha K,Computer Science,3,DBMS,85,94.0,6.2
+STU047,Monisha K,Computer Science,3,Data Structures,78,79.6,5.3
+STU047,Monisha K,Computer Science,3,Machine Learning,89,90.0,6.2
+STU048,Nivetha R,Electronics & Communication,4,Mathematics,87,79.9,6.6
+STU048,Nivetha R,Electronics & Communication,4,Python Programming,99,79.8,7.0
+STU048,Nivetha R,Electronics & Communication,4,DBMS,98,85.2,5.5
+STU048,Nivetha R,Electronics & Communication,4,Data Structures,95,77.2,7.0
+STU048,Nivetha R,Electronics & Communication,4,Machine Learning,95,82.2,5.3
+STU049,Padma Priya S,Electrical & Electronics,4,Mathematics,53,72.6,4.1
+STU049,Padma Priya S,Electrical & Electronics,4,Python Programming,44,64.1,3.2
+STU049,Padma Priya S,Electrical & Electronics,4,DBMS,61,73.4,4.2
+STU049,Padma Priya S,Electrical & Electronics,4,Data Structures,59,71.0,4.6
+STU049,Padma Priya S,Electrical & Electronics,4,Machine Learning,56,68.9,4.1
+STU050,Rathika M,Information Technology,3,Mathematics,42,94.5,3.8
+STU050,Rathika M,Information Technology,3,Python Programming,48,86.9,1.7
+STU050,Rathika M,Information Technology,3,DBMS,49,97.5,2.3
+STU050,Rathika M,Information Technology,3,Data Structures,28,96.3,3.3
+STU050,Rathika M,Information Technology,3,Machine Learning,51,92.3,3.5
+STU051,Sathya Priya K,AI & Data Science,3,Mathematics,78,100,6.8
+STU051,Sathya Priya K,AI & Data Science,3,Python Programming,73,97.6,7.0
+STU051,Sathya Priya K,AI & Data Science,3,DBMS,68,91.6,8.0
+STU051,Sathya Priya K,AI & Data Science,3,Data Structures,67,100,6.4
+STU051,Sathya Priya K,AI & Data Science,3,Machine Learning,74,96.8,6.3
+STU052,Thilaga R,Computer Science,3,Mathematics,60,90.3,3.2
+STU052,Thilaga R,Computer Science,3,Python Programming,45,89.7,3.1
+STU052,Thilaga R,Computer Science,3,DBMS,59,85.3,4.5
+STU052,Thilaga R,Computer Science,3,Data Structures,46,93.5,3.8
+STU052,Thilaga R,Computer Science,3,Machine Learning,60,86.4,2.9
+STU053,Udhaya Shree S,Electronics & Communication,5,Mathematics,65,96.3,2.6
+STU053,Udhaya Shree S,Electronics & Communication,5,Python Programming,62,97.5,2.5
+STU053,Udhaya Shree S,Electronics & Communication,5,DBMS,58,94.2,3.1
+STU053,Udhaya Shree S,Electronics & Communication,5,Data Structures,70,93.8,1.9
+STU053,Udhaya Shree S,Electronics & Communication,5,Machine Learning,76,93.8,1.7
+STU054,Varsha P,Electrical & Electronics,5,Mathematics,43,78.2,3.2
+STU054,Varsha P,Electrical & Electronics,5,Python Programming,56,78.1,3.3
+STU054,Varsha P,Electrical & Electronics,5,DBMS,61,79.7,3.7
+STU054,Varsha P,Electrical & Electronics,5,Data Structures,56,90.2,1.5
+STU054,Varsha P,Electrical & Electronics,5,Machine Learning,80,70.7,4.1
+STU055,Yazhini K,Information Technology,4,Mathematics,57,91.7,4.4
+STU055,Yazhini K,Information Technology,4,Python Programming,69,100,3.6
+STU055,Yazhini K,Information Technology,4,DBMS,56,100,3.3
+STU055,Yazhini K,Information Technology,4,Data Structures,74,95.3,4.6
+STU055,Yazhini K,Information Technology,4,Machine Learning,62,97.7,3.7
+STU056,Anusuya R,AI & Data Science,3,Mathematics,62,85.7,5.2
+STU056,Anusuya R,AI & Data Science,3,Python Programming,70,85.4,3.9
+STU056,Anusuya R,AI & Data Science,3,DBMS,62,80.6,3.2
+STU056,Anusuya R,AI & Data Science,3,Data Structures,58,76.5,5.3
+STU056,Anusuya R,AI & Data Science,3,Machine Learning,66,80.7,4.4
+STU057,Bhuvaneswari S,Computer Science,5,Mathematics,51,67.5,5.1
+STU057,Bhuvaneswari S,Computer Science,5,Python Programming,54,65.8,5.1
+STU057,Bhuvaneswari S,Computer Science,5,DBMS,53,72.4,4.2
+STU057,Bhuvaneswari S,Computer Science,5,Data Structures,39,72.9,3.7
+STU057,Bhuvaneswari S,Computer Science,5,Machine Learning,44,60.2,3.3
+STU058,Durga Devi M,Electronics & Communication,4,Mathematics,48,64.3,3.5
+STU058,Durga Devi M,Electronics & Communication,4,Python Programming,51,59.2,4.2
+STU058,Durga Devi M,Electronics & Communication,4,DBMS,60,60.7,4.3
+STU058,Durga Devi M,Electronics & Communication,4,Data Structures,45,56.3,3.8
+STU058,Durga Devi M,Electronics & Communication,4,Machine Learning,60,59.3,3.5
+STU059,Geetha Rani K,Electrical & Electronics,3,Mathematics,71,96.5,3.4
+STU059,Geetha Rani K,Electrical & Electronics,3,Python Programming,70,97.4,3.2
+STU059,Geetha Rani K,Electrical & Electronics,3,DBMS,67,88.4,3.1
+STU059,Geetha Rani K,Electrical & Electronics,3,Data Structures,69,96.0,3.1
+STU059,Geetha Rani K,Electrical & Electronics,3,Machine Learning,82,91.0,2.4
+STU060,Indira Priya S,Information Technology,4,Mathematics,42,71.5,3.1
+STU060,Indira Priya S,Information Technology,4,Python Programming,58,74.5,2.9
+STU060,Indira Priya S,Information Technology,4,DBMS,58,80.6,3.6
+STU060,Indira Priya S,Information Technology,4,Data Structures,36,69.5,2.5
+STU060,Indira Priya S,Information Technology,4,Machine Learning,39,74.5,2.2
